@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zw810e-infra"
+version = "0.1.0"
+description = "Production open-source infrastructure for Alibaba T-Head Zhenwu 810E (PPU-ZW810E / ppu_10): LMCache PCIe Gen5 KV offload engine, VeOmni/WAM/VLA multimodal training kernels, 810E W4A16 (AWQ/GPTQ) fused kernels, Mooncake TENT BarexTransport, Multi-LoRA Punica kernels, ppu-opt CLI (doctor/profile/train-audit), and Wan2.2/DiT W8A8 INT8 inference engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "zw810e-infra Contributors" }]
+dependencies = [
+    "numpy",
+]
+
+[project.scripts]
+ppu-opt = "ppu_opt.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ppu_opt*", "kernels*", "integrations*"]
+
+[tool.setuptools.package-data]
+"kernels.ppu_kvcacheio" = ["csrc/*.h", "csrc/*.cu", "csrc/*.cpp", "build.sh"]
+"kernels.train_ops" = ["csrc/*.h", "csrc/*.cu", "csrc/*.cpp", "build.sh"]
+"kernels.w4a16_marlin" = ["csrc/*.h", "csrc/*.cu", "csrc/*.cpp", "build.sh"]
+"kernels.ppu_punica" = ["csrc/*.h", "csrc/*.cu", "csrc/*.hg", "csrc/*.cpp", "build.sh", "upstream_vllm_sail_pr.md"]
+"kernels.ppu_int8_dit" = ["csrc/*.h", "csrc/*.cu", "csrc/*.hg", "csrc/*.cpp", "build.sh"]
+"integrations.lmcache_ppu" = ["upstream_pr_patch.md"]
+"integrations.mooncake_tent_ppu" = ["csrc/*.h", "csrc/*.cpp", "patches/*.patch", "scripts/*.sh", "scripts/*.py", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

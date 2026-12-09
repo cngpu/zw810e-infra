@@ -1,0 +1,656 @@
+{
+  "track": "track2_train_ops",
+  "timestamp_utc": "2026-12-07T10:12:32.142733+00:00",
+  "device": {
+    "name": "PPU-ZW810E",
+    "capability": "8.0",
+    "multi_processor_count": 64,
+    "total_memory_mb": 98304,
+    "l2_cache_mb": 64,
+    "warp_size": 32
+  },
+  "software": {
+    "torch": "2.6.0",
+    "cuda_runtime": "12.8"
+  },
+  "methodology": {
+    "latency_metric": "median CUDA event operator invocation latency (ms)",
+    "bandwidth_metric": "logical effective HBM bandwidth = min theoretical tensor traffic / latency (GB/s)",
+    "e2e_scope": "synthetic 12-layer WamDiTModel fwd+bwd latency & torch.cuda.max_memory_allocated()"
+  },
+  "kernels": {
+    "fused_vision_rope_3d": [
+      {
+        "case": "qwen25_vl_vision_shd_4096x16x80",
+        "shape": {
+          "B": null,
+          "S": 4096,
+          "H": 16,
+          "D": 80,
+          "interleaved": false,
+          "non_contiguous_unbind": true
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.3467,
+          "bwd_ms": 0.5031,
+          "fwd_bwd_ms": 0.8049,
+          "fwd_gbps": 124.76,
+          "bwd_gbps": 85.97,
+          "fwd_bwd_gbps": 107.48
+        },
+        "ppu": {
+          "fwd_ms": 0.0652,
+          "bwd_ms": 0.2133,
+          "fwd_bwd_ms": 0.3484,
+          "fwd_gbps": 663.4,
+          "bwd_gbps": 202.8,
+          "fwd_bwd_gbps": 248.31
+        },
+        "speedup_vs_eager": {
+          "fwd": 5.32,
+          "bwd": 2.36,
+          "fwd_bwd": 2.31
+        },
+        "torch_compile": {
+          "fwd_ms": 0.0429,
+          "bwd_ms": 0.147,
+          "fwd_bwd_ms": 0.297,
+          "fwd_gbps": 1007.78,
+          "bwd_gbps": 294.16,
+          "fwd_bwd_gbps": 291.27
+        },
+        "speedup_vs_compile": {
+          "fwd": 0.66,
+          "bwd": 0.69,
+          "fwd_bwd": 0.85
+        }
+      },
+      {
+        "case": "veomni_multimodal_bshd_2x2048x32x128",
+        "shape": {
+          "B": 2,
+          "S": 2048,
+          "H": 32,
+          "D": 128,
+          "interleaved": false,
+          "non_contiguous_unbind": true
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 1.0979,
+          "bwd_ms": 1.8296,
+          "fwd_bwd_ms": 2.8585,
+          "fwd_gbps": 124.16,
+          "bwd_gbps": 74.51,
+          "fwd_bwd_gbps": 95.37
+        },
+        "ppu": {
+          "fwd_ms": 0.1449,
+          "bwd_ms": 0.5877,
+          "fwd_bwd_ms": 0.6691,
+          "fwd_gbps": 941.01,
+          "bwd_gbps": 231.95,
+          "fwd_bwd_gbps": 407.43
+        },
+        "speedup_vs_eager": {
+          "fwd": 7.58,
+          "bwd": 3.11,
+          "fwd_bwd": 4.27
+        },
+        "torch_compile": {
+          "fwd_ms": 0.2012,
+          "bwd_ms": 0.55,
+          "fwd_bwd_ms": 0.8184,
+          "fwd_gbps": 677.51,
+          "bwd_gbps": 247.85,
+          "fwd_bwd_gbps": 333.14
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.39,
+          "bwd": 0.94,
+          "fwd_bwd": 1.22
+        }
+      },
+      {
+        "case": "wan22_wam_dit_interleaved_2x4096x24x128",
+        "shape": {
+          "B": 2,
+          "S": 4096,
+          "H": 24,
+          "D": 128,
+          "interleaved": true,
+          "non_contiguous_unbind": true
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 2.0133,
+          "bwd_ms": 3.2005,
+          "fwd_bwd_ms": 5.1567,
+          "fwd_gbps": 101.04,
+          "bwd_gbps": 63.56,
+          "fwd_bwd_gbps": 78.9
+        },
+        "ppu": {
+          "fwd_ms": 0.1676,
+          "bwd_ms": 0.7908,
+          "fwd_bwd_ms": 0.8989,
+          "fwd_gbps": 1213.46,
+          "bwd_gbps": 257.24,
+          "fwd_bwd_gbps": 452.63
+        },
+        "speedup_vs_eager": {
+          "fwd": 12.01,
+          "bwd": 4.05,
+          "fwd_bwd": 5.74
+        },
+        "torch_compile": {
+          "fwd_ms": 0.3074,
+          "bwd_ms": 0.7446,
+          "fwd_bwd_ms": 0.9622,
+          "fwd_gbps": 661.71,
+          "bwd_gbps": 273.2,
+          "fwd_bwd_gbps": 422.84
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.83,
+          "bwd": 0.94,
+          "fwd_bwd": 1.07
+        }
+      }
+    ],
+    "fused_swiglu": [
+      {
+        "case": "qwen25_7b_split_4096x14336",
+        "shape": {
+          "M": 4096,
+          "D": 14336,
+          "packed": false
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 1.4232,
+          "bwd_ms": 1.7649,
+          "fwd_bwd_ms": 3.1264,
+          "fwd_gbps": 247.55,
+          "bwd_gbps": 332.7,
+          "fwd_bwd_gbps": 300.52
+        },
+        "ppu": {
+          "fwd_ms": 0.1957,
+          "bwd_ms": 0.3693,
+          "fwd_bwd_ms": 0.5037,
+          "fwd_gbps": 1800.31,
+          "bwd_gbps": 1589.87,
+          "fwd_bwd_gbps": 1865.1
+        },
+        "speedup_vs_eager": {
+          "fwd": 7.27,
+          "bwd": 4.78,
+          "fwd_bwd": 6.21
+        },
+        "torch_compile": {
+          "fwd_ms": 0.2037,
+          "bwd_ms": 0.3843,
+          "fwd_bwd_ms": 0.5194,
+          "fwd_gbps": 1729.95,
+          "bwd_gbps": 1528.06,
+          "fwd_bwd_gbps": 1808.93
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.04,
+          "bwd": 1.04,
+          "fwd_bwd": 1.03
+        }
+      },
+      {
+        "case": "wan22_dit_packed_4096x8192",
+        "shape": {
+          "M": 4096,
+          "D": 8192,
+          "packed": true
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.9091,
+          "bwd_ms": 1.291,
+          "fwd_bwd_ms": 2.1471,
+          "fwd_gbps": 221.45,
+          "bwd_gbps": 259.91,
+          "fwd_bwd_gbps": 250.04
+        },
+        "ppu": {
+          "fwd_ms": 0.1348,
+          "bwd_ms": 0.2465,
+          "fwd_bwd_ms": 0.3319,
+          "fwd_gbps": 1493.52,
+          "bwd_gbps": 1361.35,
+          "fwd_bwd_gbps": 1617.67
+        },
+        "speedup_vs_eager": {
+          "fwd": 6.74,
+          "bwd": 5.24,
+          "fwd_bwd": 6.47
+        },
+        "torch_compile": {
+          "fwd_ms": 0.1296,
+          "bwd_ms": 0.3558,
+          "fwd_bwd_ms": 0.4459,
+          "fwd_gbps": 1553.93,
+          "bwd_gbps": 943.07,
+          "fwd_bwd_gbps": 1204.12
+        },
+        "speedup_vs_compile": {
+          "fwd": 0.96,
+          "bwd": 1.44,
+          "fwd_bwd": 1.34
+        }
+      },
+      {
+        "case": "veomni_unaligned_4096x5504",
+        "shape": {
+          "M": 4096,
+          "D": 5504,
+          "packed": false
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.5729,
+          "bwd_ms": 0.7279,
+          "fwd_bwd_ms": 1.2542,
+          "fwd_gbps": 236.09,
+          "bwd_gbps": 309.71,
+          "fwd_bwd_gbps": 287.61
+        },
+        "ppu": {
+          "fwd_ms": 0.089,
+          "bwd_ms": 0.215,
+          "fwd_bwd_ms": 0.2369,
+          "fwd_gbps": 1520.53,
+          "bwd_gbps": 1048.77,
+          "fwd_bwd_gbps": 1522.5
+        },
+        "speedup_vs_eager": {
+          "fwd": 6.44,
+          "bwd": 3.39,
+          "fwd_bwd": 5.29
+        },
+        "torch_compile": {
+          "fwd_ms": 0.1017,
+          "bwd_ms": 0.2199,
+          "fwd_bwd_ms": 0.3822,
+          "fwd_gbps": 1329.79,
+          "bwd_gbps": 1025.12,
+          "fwd_bwd_gbps": 943.87
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.14,
+          "bwd": 1.02,
+          "fwd_bwd": 1.61
+        }
+      }
+    ],
+    "fused_rmsnorm": [
+      {
+        "case": "qwen25_3b_4096x2048",
+        "shape": {
+          "M": 4096,
+          "H": 2048
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.1855,
+          "bwd_ms": 0.5722,
+          "fwd_bwd_ms": 0.684,
+          "fwd_gbps": 181.0,
+          "bwd_gbps": 88.01,
+          "fwd_bwd_gbps": 122.71
+        },
+        "ppu": {
+          "fwd_ms": 0.0418,
+          "bwd_ms": 0.1132,
+          "fwd_bwd_ms": 0.1889,
+          "fwd_gbps": 803.61,
+          "bwd_gbps": 444.84,
+          "fwd_bwd_gbps": 444.32
+        },
+        "speedup_vs_eager": {
+          "fwd": 4.44,
+          "bwd": 5.05,
+          "fwd_bwd": 3.62
+        },
+        "torch_compile": {
+          "fwd_ms": 0.0397,
+          "bwd_ms": 0.1415,
+          "fwd_bwd_ms": 0.3687,
+          "fwd_gbps": 844.86,
+          "bwd_gbps": 355.92,
+          "fwd_bwd_gbps": 227.64
+        },
+        "speedup_vs_compile": {
+          "fwd": 0.95,
+          "bwd": 1.25,
+          "fwd_bwd": 1.95
+        }
+      },
+      {
+        "case": "qwen25_7b_4096x3584",
+        "shape": {
+          "M": 4096,
+          "H": 3584
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.3925,
+          "bwd_ms": 0.9946,
+          "fwd_bwd_ms": 1.3216,
+          "fwd_gbps": 149.66,
+          "bwd_gbps": 88.59,
+          "fwd_bwd_gbps": 111.12
+        },
+        "ppu": {
+          "fwd_ms": 0.0514,
+          "bwd_ms": 0.1204,
+          "fwd_bwd_ms": 0.1808,
+          "fwd_gbps": 1142.43,
+          "bwd_gbps": 732.06,
+          "fwd_bwd_gbps": 812.34
+        },
+        "speedup_vs_eager": {
+          "fwd": 7.64,
+          "bwd": 8.26,
+          "fwd_bwd": 7.31
+        },
+        "torch_compile": {
+          "fwd_ms": 0.0771,
+          "bwd_ms": 0.2098,
+          "fwd_bwd_ms": 0.4894,
+          "fwd_gbps": 762.11,
+          "bwd_gbps": 419.98,
+          "fwd_bwd_gbps": 300.07
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.5,
+          "bwd": 1.74,
+          "fwd_bwd": 2.71
+        }
+      },
+      {
+        "case": "llama_qwen3_4096x4096",
+        "shape": {
+          "M": 4096,
+          "H": 4096
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.4493,
+          "bwd_ms": 1.1258,
+          "fwd_bwd_ms": 1.5116,
+          "fwd_gbps": 149.42,
+          "bwd_gbps": 89.45,
+          "fwd_bwd_gbps": 111.02
+        },
+        "ppu": {
+          "fwd_ms": 0.052,
+          "bwd_ms": 0.1397,
+          "fwd_bwd_ms": 0.1898,
+          "fwd_gbps": 1291.52,
+          "bwd_gbps": 720.7,
+          "fwd_bwd_gbps": 884.06
+        },
+        "speedup_vs_eager": {
+          "fwd": 8.64,
+          "bwd": 8.06,
+          "fwd_bwd": 7.96
+        },
+        "torch_compile": {
+          "fwd_ms": 0.0794,
+          "bwd_ms": 0.2246,
+          "fwd_bwd_ms": 0.4657,
+          "fwd_gbps": 845.94,
+          "bwd_gbps": 448.26,
+          "fwd_bwd_gbps": 360.35
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.53,
+          "bwd": 1.61,
+          "fwd_bwd": 2.45
+        }
+      },
+      {
+        "case": "qwen25_72b_4096x7168",
+        "shape": {
+          "M": 4096,
+          "H": 7168
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.7552,
+          "bwd_ms": 1.8368,
+          "fwd_bwd_ms": 2.5373,
+          "fwd_gbps": 155.54,
+          "bwd_gbps": 95.93,
+          "fwd_bwd_gbps": 115.74
+        },
+        "ppu": {
+          "fwd_ms": 0.091,
+          "bwd_ms": 0.2971,
+          "fwd_bwd_ms": 0.4358,
+          "fwd_gbps": 1291.46,
+          "bwd_gbps": 593.17,
+          "fwd_bwd_gbps": 673.94
+        },
+        "speedup_vs_eager": {
+          "fwd": 8.3,
+          "bwd": 6.18,
+          "fwd_bwd": 5.82
+        },
+        "torch_compile": {
+          "fwd_ms": 0.1432,
+          "bwd_ms": 0.3576,
+          "fwd_bwd_ms": 0.5375,
+          "fwd_gbps": 820.44,
+          "bwd_gbps": 492.72,
+          "fwd_bwd_gbps": 546.36
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.57,
+          "bwd": 1.2,
+          "fwd_bwd": 1.23
+        }
+      }
+    ],
+    "fused_dit_adaln_modulate": [
+      {
+        "case": "fastwam_wan22_1_3b_ln_2x4096x1536",
+        "shape": {
+          "B": 2,
+          "S": 4096,
+          "H": 1536,
+          "norm_type": "layernorm",
+          "cond": "per_batch"
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.5693,
+          "bwd_ms": 1.1433,
+          "fwd_bwd_ms": 1.6498,
+          "fwd_gbps": 88.55,
+          "bwd_gbps": 66.11,
+          "fwd_bwd_gbps": 76.37
+        },
+        "ppu": {
+          "fwd_ms": 0.0832,
+          "bwd_ms": 0.2096,
+          "fwd_bwd_ms": 0.2832,
+          "fwd_gbps": 605.74,
+          "bwd_gbps": 360.6,
+          "fwd_bwd_gbps": 444.82
+        },
+        "speedup_vs_eager": {
+          "fwd": 6.84,
+          "bwd": 5.45,
+          "fwd_bwd": 5.83
+        },
+        "eager_f_layer_norm": {
+          "fwd_ms": 0.3324,
+          "bwd_ms": 0.4783,
+          "fwd_bwd_ms": 0.7722,
+          "fwd_gbps": 151.66,
+          "bwd_gbps": 158.03,
+          "fwd_bwd_gbps": 163.16
+        },
+        "speedup_vs_f_layer_norm": {
+          "fwd": 4.0,
+          "bwd": 2.28,
+          "fwd_bwd": 2.73
+        },
+        "torch_compile": {
+          "fwd_ms": 0.073,
+          "bwd_ms": 0.2346,
+          "fwd_bwd_ms": 0.3238,
+          "fwd_gbps": 690.73,
+          "bwd_gbps": 322.14,
+          "fwd_bwd_gbps": 389.05
+        },
+        "speedup_vs_compile": {
+          "fwd": 0.88,
+          "bwd": 1.12,
+          "fwd_bwd": 1.14
+        }
+      },
+      {
+        "case": "wan22_14b_zerowam_ln_2x2048x3072",
+        "shape": {
+          "B": 2,
+          "S": 2048,
+          "H": 3072,
+          "norm_type": "layernorm",
+          "cond": "per_batch"
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.5656,
+          "bwd_ms": 1.1472,
+          "fwd_bwd_ms": 1.6298,
+          "fwd_gbps": 89.08,
+          "bwd_gbps": 65.87,
+          "fwd_bwd_gbps": 77.28
+        },
+        "ppu": {
+          "fwd_ms": 0.0719,
+          "bwd_ms": 0.16,
+          "fwd_bwd_ms": 0.2335,
+          "fwd_gbps": 701.02,
+          "bwd_gbps": 472.35,
+          "fwd_bwd_gbps": 539.47
+        },
+        "speedup_vs_eager": {
+          "fwd": 7.87,
+          "bwd": 7.17,
+          "fwd_bwd": 6.98
+        },
+        "eager_f_layer_norm": {
+          "fwd_ms": 0.3275,
+          "bwd_ms": 0.4889,
+          "fwd_bwd_ms": 0.7754,
+          "fwd_gbps": 153.88,
+          "bwd_gbps": 154.57,
+          "fwd_bwd_gbps": 162.44
+        },
+        "speedup_vs_f_layer_norm": {
+          "fwd": 4.55,
+          "bwd": 3.06,
+          "fwd_bwd": 3.32
+        },
+        "torch_compile": {
+          "fwd_ms": 0.1014,
+          "bwd_ms": 0.2336,
+          "fwd_bwd_ms": 0.4345,
+          "fwd_gbps": 497.13,
+          "bwd_gbps": 323.54,
+          "fwd_bwd_gbps": 289.89
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.41,
+          "bwd": 1.46,
+          "fwd_bwd": 1.86
+        }
+      },
+      {
+        "case": "dit_large_rmsnorm_2x2048x4096",
+        "shape": {
+          "B": 2,
+          "S": 2048,
+          "H": 4096,
+          "norm_type": "rmsnorm",
+          "cond": "per_batch"
+        },
+        "dtype": "bfloat16",
+        "eager": {
+          "fwd_ms": 0.5578,
+          "bwd_ms": 1.1642,
+          "fwd_bwd_ms": 1.6525,
+          "fwd_gbps": 120.39,
+          "bwd_gbps": 86.52,
+          "fwd_bwd_gbps": 101.6
+        },
+        "ppu": {
+          "fwd_ms": 0.066,
+          "bwd_ms": 0.1498,
+          "fwd_bwd_ms": 0.2439,
+          "fwd_gbps": 1018.16,
+          "bwd_gbps": 672.42,
+          "fwd_bwd_gbps": 688.23
+        },
+        "speedup_vs_eager": {
+          "fwd": 8.45,
+          "bwd": 7.77,
+          "fwd_bwd": 6.78
+        },
+        "torch_compile": {
+          "fwd_ms": 0.0845,
+          "bwd_ms": 0.2547,
+          "fwd_bwd_ms": 0.4535,
+          "fwd_gbps": 794.39,
+          "bwd_gbps": 395.54,
+          "fwd_bwd_gbps": 370.2
+        },
+        "speedup_vs_compile": {
+          "fwd": 1.28,
+          "bwd": 1.7,
+          "fwd_bwd": 1.86
+        }
+      }
+    ]
+  },
+  "e2e_12layer_dit_vla": {
+    "model": "Synthetic WamDiTModel (12-layer reference stack modeling FastWAM / Wan2.2-1.3B block dims)",
+    "memory_metric": "torch.cuda.max_memory_allocated() (PyTorch allocator peak allocated bytes)",
+    "config": {
+      "num_layers": 12,
+      "B": 2,
+      "S": 1024,
+      "hidden_size": 1536,
+      "num_heads": 12,
+      "mlp_hidden_size": 4096,
+      "dtype": "bfloat16"
+    },
+    "eager": {
+      "fwd_ms": 23.211,
+      "fwd_bwd_ms": 71.697,
+      "peak_hbm_allocated_mb": 4096.09
+    },
+    "ppu": {
+      "fwd_ms": 16.027,
+      "fwd_bwd_ms": 54.272,
+      "peak_hbm_allocated_mb": 2556.66
+    },
+    "speedup_vs_eager": {
+      "fwd": 1.45,
+      "fwd_bwd": 1.32
+    },
+    "peak_hbm_reduction_mb": 1539.43,
+    "peak_hbm_reduction_pct": 37.58
+  }
+}

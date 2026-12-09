@@ -1,0 +1,118 @@
+diff --git a/mooncake-transfer-engine/include/transfer_metadata.h b/mooncake-transfer-engine/include/transfer_metadata.h
+index e19dd82..d94b88c 100644
+--- a/mooncake-transfer-engine/include/transfer_metadata.h
++++ b/mooncake-transfer-engine/include/transfer_metadata.h
+@@ -190,7 +190,7 @@ class TransferMetadata {
+         uint16_t rpc_port{0};
+         uint64_t metadata_version{0};
+ #ifdef USE_BAREX
+-        uint16_t barex_port;
++        uint16_t barex_port{0};
+ #endif
+         int sockfd{-1};  // Local reservation; transferred by addRpcMetaEntry().
+     };
+@@ -205,7 +205,7 @@ class TransferMetadata {
+         std::vector<uint32_t> jetty_num;  // for ub/urma
+ #endif
+ #ifdef USE_BAREX
+-        uint16_t barex_port;
++        uint16_t barex_port = 0;
+ #endif
+         std::vector<uint32_t> qp_num;
+         bool ready_ack = false;
+diff --git a/mooncake-transfer-engine/src/transfer_engine_impl.cpp b/mooncake-transfer-engine/src/transfer_engine_impl.cpp
+index d3bc1f6..11940a9 100644
+--- a/mooncake-transfer-engine/src/transfer_engine_impl.cpp
++++ b/mooncake-transfer-engine/src/transfer_engine_impl.cpp
+@@ -171,19 +171,6 @@ int TransferEngineImpl::init(const std::string& metadata_conn_string,
+         desc.ip_or_host_name = host_name;
+         desc.rpc_port = port;
+         desc.sockfd = -1;
+-#ifdef USE_BAREX
+-        if (use_barex_) {
+-            int tmp_fd = -1;
+-            desc.barex_port = findAvailableTcpPort(tmp_fd, true);
+-            if (desc.barex_port == 0) {
+-                LOG(ERROR)
+-                    << "Barex: No valid port found for local barex service.";
+-                return -1;
+-            }
+-            close(tmp_fd);
+-            tmp_fd = -1;
+-        }
+-#endif
+         if (metadata_conn_string == P2PHANDSHAKE) {
+             rpc_binding_method = "P2P handshake";
+             desc.rpc_port = findAvailableTcpPort(desc.sockfd);
+@@ -220,6 +207,29 @@ int TransferEngineImpl::init(const std::string& metadata_conn_string,
+         }
+     }
+ 
++#ifdef USE_BAREX
++    if (use_barex_) {
++        // Allocate Barex listener port across both legacy/P2P and default
++        // new RPC mapping paths. Running after desc.rpc_port reservation
++        // (while desc.sockfd is still bound) also avoids colliding with
++        // desc.rpc_port.
++        int tmp_fd = -1;
++        desc.barex_port = findAvailableTcpPort(tmp_fd, true);
++        if (desc.barex_port == 0) {
++            if (tmp_fd >= 0) close(tmp_fd);
++            if (desc.sockfd >= 0) {
++                close(desc.sockfd);
++                desc.sockfd = -1;
++            }
++            LOG(ERROR)
++                << "Barex: No valid port found for local barex service.";
++            return -1;
++        }
++        if (tmp_fd >= 0) close(tmp_fd);
++        tmp_fd = -1;
++    }
++#endif
++
+     LOG(INFO) << "Transfer Engine RPC using " << rpc_binding_method
+               << ", listening on " << desc.ip_or_host_name << ":"
+               << desc.rpc_port
+diff --git a/mooncake-transfer-engine/tests/transfer_metadata_test.cpp b/mooncake-transfer-engine/tests/transfer_metadata_test.cpp
+index 8ed1acb..cd1cff6 100644
+--- a/mooncake-transfer-engine/tests/transfer_metadata_test.cpp
++++ b/mooncake-transfer-engine/tests/transfer_metadata_test.cpp
+@@ -35,7 +35,9 @@
+ #include <cctype>
+ #include <chrono>
+ #include <cstdlib>
++#include <cstring>
+ #include <mutex>
++#include <new>
+ #include <sstream>
+ #include <thread>
+ #include <unordered_map>
+@@ -2017,6 +2019,27 @@ TEST_F(TransferMetadataStaleSegmentInvalidationTest,
+     }
+ }
+ 
++#ifdef USE_BAREX
++TEST(BarexMetadataDefaultsTest, BarexPortsAreZeroInitialized) {
++    // Regression guard: RpcMetaDesc::barex_port and HandShakeDesc::barex_port
++    // must be value-initialized to 0 so non-Barex runtime paths and default
++    // construction never read or serialize uninitialized stack bytes.
++    alignas(TransferMetadata::RpcMetaDesc) unsigned char
++        rpc_storage[sizeof(TransferMetadata::RpcMetaDesc)];
++    std::memset(rpc_storage, 0xA5, sizeof(rpc_storage));
++    auto *rpc_desc = new (rpc_storage) TransferMetadata::RpcMetaDesc;
++    EXPECT_EQ(rpc_desc->barex_port, 0u);
++    rpc_desc->~RpcMetaDesc();
++
++    alignas(TransferMetadata::HandShakeDesc) unsigned char
++        hs_storage[sizeof(TransferMetadata::HandShakeDesc)];
++    std::memset(hs_storage, 0x5A, sizeof(hs_storage));
++    auto *hs_desc = new (hs_storage) TransferMetadata::HandShakeDesc;
++    EXPECT_EQ(hs_desc->barex_port, 0u);
++    hs_desc->~HandShakeDesc();
++}
++#endif
++
+ }  // namespace mooncake
+ 
+ int main(int argc, char **argv) {

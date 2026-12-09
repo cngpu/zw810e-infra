@@ -1,0 +1,297 @@
+{
+  "benchmark": "track1_ppu_kvcacheio_lmcache",
+  "timestamp_utc": "2026-12-07T10:12:28Z",
+  "hardware": {
+    "device_name": "PPU-ZW810E",
+    "compute_capability": "8.0",
+    "mp_count": 64,
+    "async_engine_count": 3,
+    "l2_cache_mb": 64,
+    "hbm_total_gib": 96.0,
+    "torch_version": "2.6.0",
+    "python_version": "3.12.3",
+    "peak_gpu_vram_gib": 2.032
+  },
+  "bulk_pcie_gen5_x8_ceiling": {
+    "theoretical_pcie_gen5_x8_gbs": 32.0,
+    "sizes_mib": {
+      "16": {
+        "bytes": 16777216,
+        "pinned_h2d_ms": 0.586,
+        "pinned_h2d_gbs": 28.63,
+        "pinned_h2d_pct_gen5x8": 89.47,
+        "pinned_d2h_ms": 0.5945,
+        "pinned_d2h_gbs": 28.221,
+        "pinned_d2h_pct_gen5x8": 88.19
+      },
+      "64": {
+        "bytes": 67108864,
+        "pinned_h2d_ms": 2.3203,
+        "pinned_h2d_gbs": 28.922,
+        "pinned_h2d_pct_gen5x8": 90.38,
+        "pinned_d2h_ms": 2.357,
+        "pinned_d2h_gbs": 28.472,
+        "pinned_d2h_pct_gen5x8": 88.98,
+        "pageable_h2d_ms": 4.8824,
+        "pageable_h2d_gbs": 13.745,
+        "pageable_d2h_ms": 4.8156,
+        "pageable_d2h_gbs": 13.936
+      },
+      "128": {
+        "bytes": 134217728,
+        "pinned_h2d_ms": 4.6321,
+        "pinned_h2d_gbs": 28.976,
+        "pinned_h2d_pct_gen5x8": 90.55,
+        "pinned_d2h_ms": 4.7071,
+        "pinned_d2h_gbs": 28.514,
+        "pinned_d2h_pct_gen5x8": 89.11
+      },
+      "256": {
+        "bytes": 268435456,
+        "pinned_h2d_ms": 9.2762,
+        "pinned_h2d_gbs": 28.938,
+        "pinned_h2d_pct_gen5x8": 90.43,
+        "pinned_d2h_ms": 9.4187,
+        "pinned_d2h_gbs": 28.5,
+        "pinned_d2h_pct_gen5x8": 89.06
+      }
+    }
+  },
+  "page_size_sweep_64mib_matched_32L": {
+    "total_payload_mib": 64,
+    "num_layers": 32,
+    "block_size": 16,
+    "dtype": "bfloat16",
+    "layout_matched": "vLLM FlashAttention NHD [2, num_blocks, block_size, num_kv_heads, head_dim]",
+    "pages": {
+      "8KB": {
+        "page_bytes": 8192,
+        "num_blocks_per_layer": 128,
+        "num_tokens": 2048,
+        "num_kv_heads": 2,
+        "head_dim": 128,
+        "naive_python": {
+          "h2d_ms": 56.062,
+          "h2d_gbs": 1.197,
+          "d2h_ms": 53.8595,
+          "d2h_gbs": 1.246
+        },
+        "cpp_scattered_memcpy": {
+          "h2d_ms": 17.1282,
+          "h2d_gbs": 3.918,
+          "d2h_ms": 17.495,
+          "d2h_gbs": 3.836
+        },
+        "mode_b_uint4_staged": {
+          "h2d_ms": 3.4476,
+          "h2d_gbs": 19.465,
+          "d2h_ms": 3.4585,
+          "d2h_gbs": 19.404,
+          "h2d_speedup_vs_naive": 16.26,
+          "d2h_speedup_vs_naive": 15.57,
+          "h2d_speedup_vs_cpp_scattered": 4.97,
+          "d2h_speedup_vs_cpp_scattered": 5.06
+        },
+        "lmcache_multi_layer_32L": {
+          "h2d_ms": 2.7705,
+          "h2d_gbs": 24.223,
+          "d2h_ms": 2.6157,
+          "d2h_gbs": 25.656,
+          "h2d_speedup_vs_naive": 20.24,
+          "d2h_speedup_vs_naive": 20.59,
+          "h2d_speedup_vs_cpp_scattered": 6.18,
+          "d2h_speedup_vs_cpp_scattered": 6.69
+        }
+      },
+      "16KB": {
+        "page_bytes": 16384,
+        "num_blocks_per_layer": 64,
+        "num_tokens": 1024,
+        "num_kv_heads": 4,
+        "head_dim": 128,
+        "naive_python": {
+          "h2d_ms": 31.9337,
+          "h2d_gbs": 2.102,
+          "d2h_ms": 30.1284,
+          "d2h_gbs": 2.227
+        },
+        "cpp_scattered_memcpy": {
+          "h2d_ms": 11.1979,
+          "h2d_gbs": 5.993,
+          "d2h_ms": 12.1951,
+          "d2h_gbs": 5.503
+        },
+        "mode_b_uint4_staged": {
+          "h2d_ms": 3.4517,
+          "h2d_gbs": 19.442,
+          "d2h_ms": 3.4592,
+          "d2h_gbs": 19.4,
+          "h2d_speedup_vs_naive": 9.25,
+          "d2h_speedup_vs_naive": 8.71,
+          "h2d_speedup_vs_cpp_scattered": 3.24,
+          "d2h_speedup_vs_cpp_scattered": 3.53
+        },
+        "lmcache_multi_layer_32L": {
+          "h2d_ms": 2.752,
+          "h2d_gbs": 24.385,
+          "d2h_ms": 2.5793,
+          "d2h_gbs": 26.018,
+          "h2d_speedup_vs_naive": 11.6,
+          "d2h_speedup_vs_naive": 11.68,
+          "h2d_speedup_vs_cpp_scattered": 4.07,
+          "d2h_speedup_vs_cpp_scattered": 4.73
+        }
+      },
+      "64KB": {
+        "page_bytes": 65536,
+        "num_blocks_per_layer": 16,
+        "num_tokens": 256,
+        "num_kv_heads": 16,
+        "head_dim": 128,
+        "naive_python": {
+          "h2d_ms": 6.9861,
+          "h2d_gbs": 9.606,
+          "d2h_ms": 6.4822,
+          "d2h_gbs": 10.353
+        },
+        "cpp_scattered_memcpy": {
+          "h2d_ms": 5.2025,
+          "h2d_gbs": 12.899,
+          "d2h_ms": 5.1789,
+          "d2h_gbs": 12.958
+        },
+        "mode_b_uint4_staged": {
+          "h2d_ms": 3.4641,
+          "h2d_gbs": 19.373,
+          "d2h_ms": 3.4494,
+          "d2h_gbs": 19.455,
+          "h2d_speedup_vs_naive": 2.02,
+          "d2h_speedup_vs_naive": 1.88,
+          "h2d_speedup_vs_cpp_scattered": 1.5,
+          "d2h_speedup_vs_cpp_scattered": 1.5
+        },
+        "lmcache_multi_layer_32L": {
+          "h2d_ms": 2.726,
+          "h2d_gbs": 24.618,
+          "d2h_ms": 2.5745,
+          "d2h_gbs": 26.067,
+          "h2d_speedup_vs_naive": 2.56,
+          "d2h_speedup_vs_naive": 2.52,
+          "h2d_speedup_vs_cpp_scattered": 1.91,
+          "d2h_speedup_vs_cpp_scattered": 2.01
+        }
+      },
+      "128KB": {
+        "page_bytes": 131072,
+        "num_blocks_per_layer": 8,
+        "num_tokens": 128,
+        "num_kv_heads": 32,
+        "head_dim": 128,
+        "naive_python": {
+          "h2d_ms": 3.5254,
+          "h2d_gbs": 19.036,
+          "d2h_ms": 3.3898,
+          "d2h_gbs": 19.797
+        },
+        "cpp_scattered_memcpy": {
+          "h2d_ms": 4.1864,
+          "h2d_gbs": 16.03,
+          "d2h_ms": 4.297,
+          "d2h_gbs": 15.618
+        },
+        "mode_b_uint4_staged": {
+          "h2d_ms": 3.4258,
+          "h2d_gbs": 19.589,
+          "d2h_ms": 3.4566,
+          "d2h_gbs": 19.415,
+          "h2d_speedup_vs_naive": 1.03,
+          "d2h_speedup_vs_naive": 0.98,
+          "h2d_speedup_vs_cpp_scattered": 1.22,
+          "d2h_speedup_vs_cpp_scattered": 1.24
+        },
+        "lmcache_multi_layer_32L": {
+          "h2d_ms": 2.7327,
+          "h2d_gbs": 24.558,
+          "d2h_ms": 2.5776,
+          "d2h_gbs": 26.035,
+          "h2d_speedup_vs_naive": 1.29,
+          "d2h_speedup_vs_naive": 1.32,
+          "h2d_speedup_vs_cpp_scattered": 1.53,
+          "d2h_speedup_vs_cpp_scattered": 1.67
+        }
+      }
+    }
+  },
+  "mode_c_layerwise_overlap_and_causal_prefill": {
+    "methodology_note": "Synthetic 32-layer GQA BF16 transformer workload (directly timed across all 32 layers using native FlashAttention-2 joint causal attention `causal=True`; no 1-layer extrapolation). Compares full synthetic causal prefill of (prefix + 512 suffix tokens) against end-to-end Mode C pinned-host KV restore + 512-token joint-causal suffix execution.",
+    "model_config": {
+      "label": "synthetic_32L_gqa_bf16_layer_model",
+      "num_layers": 32,
+      "num_q_heads": 32,
+      "num_kv_heads": 4,
+      "head_dim": 128,
+      "hidden_size": 4096,
+      "intermediate_size": 11008,
+      "block_size": 16,
+      "suffix_tokens": 512,
+      "dtype": "bfloat16",
+      "kv_bytes_per_token_32L": 65536
+    },
+    "contexts": {
+      "16K": {
+        "prefix_tokens": 16384,
+        "suffix_tokens": 512,
+        "full_prompt_tokens": 16896,
+        "total_kv_bytes": 1073741824,
+        "total_kv_gib": 1.0,
+        "gpu_ping_pong_vram_mib": 64.0,
+        "kv_restore_dma_only_ms": 37.1929,
+        "kv_restore_dma_only_gbs": 28.87,
+        "suffix_causal_compute_only_32L_ms": 122.4877,
+        "serial_e2e_restore_plus_suffix_ms": 159.6757,
+        "mode_c_e2e_restore_plus_suffix_ms": 124.0489,
+        "synthetic_causal_prefill_32L_ms": 2381.0077,
+        "e2e_ttft_speedup_mode_c_vs_causal_prefill": 19.19,
+        "dma_hidden_ms": 35.632,
+        "overlap_pct": 95.8,
+        "mode_c_speedup_vs_serial": 1.287
+      },
+      "32K": {
+        "prefix_tokens": 32768,
+        "suffix_tokens": 512,
+        "full_prompt_tokens": 33280,
+        "total_kv_bytes": 2147483648,
+        "total_kv_gib": 2.0,
+        "gpu_ping_pong_vram_mib": 128.0,
+        "kv_restore_dma_only_ms": 74.309,
+        "kv_restore_dma_only_gbs": 28.899,
+        "suffix_causal_compute_only_32L_ms": 187.0098,
+        "serial_e2e_restore_plus_suffix_ms": 261.5884,
+        "mode_c_e2e_restore_plus_suffix_ms": 189.9418,
+        "synthetic_causal_prefill_32L_ms": 6235.5483,
+        "e2e_ttft_speedup_mode_c_vs_causal_prefill": 32.83,
+        "dma_hidden_ms": 71.377,
+        "overlap_pct": 96.05,
+        "mode_c_speedup_vs_serial": 1.377
+      },
+      "64K": {
+        "prefix_tokens": 65536,
+        "suffix_tokens": 512,
+        "full_prompt_tokens": 66048,
+        "total_kv_bytes": 4294967296,
+        "total_kv_gib": 4.0,
+        "gpu_ping_pong_vram_mib": 256.0,
+        "kv_restore_dma_only_ms": 148.2876,
+        "kv_restore_dma_only_gbs": 28.964,
+        "suffix_causal_compute_only_32L_ms": 316.3186,
+        "serial_e2e_restore_plus_suffix_ms": 464.487,
+        "mode_c_e2e_restore_plus_suffix_ms": 321.0161,
+        "synthetic_causal_prefill_32L_ms": 18521.1143,
+        "e2e_ttft_speedup_mode_c_vs_causal_prefill": 57.7,
+        "dma_hidden_ms": 143.59,
+        "overlap_pct": 96.83,
+        "mode_c_speedup_vs_serial": 1.447
+      }
+    }
+  }
+}

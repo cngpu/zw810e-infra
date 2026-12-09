@@ -1,0 +1,930 @@
+{
+  "timestamp_utc": "2026-12-07T10:13:40Z",
+  "device": {
+    "name": "PPU-ZW810E",
+    "compute_capability": "8.0",
+    "multi_processor_count": 64,
+    "total_memory_mib": 98304,
+    "l2_cache_mib": 64
+  },
+  "w4a16_benchmark": {
+    "dispatch_policy": {
+      "decode_max_m": 2,
+      "marlin_max_m": 16,
+      "large_m_path": "dequant_matmul"
+    },
+    "shapes": [
+      {
+        "label": "Qwen3-8B_proj",
+        "K": 4096,
+        "N": 4096,
+        "group_size": 128,
+        "dtype": "bfloat16",
+        "w4_weight_mib": 8.25,
+        "bf16_weight_mib": 32.0,
+        "measurements": [
+          {
+            "M": 1,
+            "selected_mode": "decode",
+            "bf16_ms": 0.0138,
+            "cached_dequant_bf16_ms": 0.0105,
+            "dequant_matmul_ms": 0.0358,
+            "w4a16_auto_ms": 0.0238,
+            "logical_io_gbps": 364.2,
+            "logical_effective_gbps": 364.2,
+            "speedup_vs_bf16": 0.58,
+            "speedup_vs_cached_dequant_bf16": 0.44,
+            "speedup_vs_dequant_matmul": 1.51,
+            "accuracy": {
+              "max_abs_err": 0.0078,
+              "rmse": 0.00165,
+              "cosine_sim": 0.999999
+            }
+          },
+          {
+            "M": 4,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0212,
+            "cached_dequant_bf16_ms": 0.0207,
+            "dequant_matmul_ms": 0.0412,
+            "w4a16_auto_ms": 0.0403,
+            "logical_io_gbps": 216.5,
+            "logical_effective_gbps": 1883.7,
+            "speedup_vs_bf16": 0.53,
+            "speedup_vs_cached_dequant_bf16": 0.51,
+            "speedup_vs_dequant_matmul": 1.02,
+            "accuracy": {
+              "max_abs_err": 0.011894,
+              "rmse": 0.002236,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 8,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0204,
+            "cached_dequant_bf16_ms": 0.0203,
+            "dequant_matmul_ms": 0.0396,
+            "w4a16_auto_ms": 0.0425,
+            "logical_io_gbps": 206.6,
+            "logical_effective_gbps": 1785.7,
+            "speedup_vs_bf16": 0.48,
+            "speedup_vs_cached_dequant_bf16": 0.48,
+            "speedup_vs_dequant_matmul": 0.93,
+            "accuracy": {
+              "max_abs_err": 0.011508,
+              "rmse": 0.002195,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 16,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0203,
+            "cached_dequant_bf16_ms": 0.0202,
+            "dequant_matmul_ms": 0.0411,
+            "w4a16_auto_ms": 0.04,
+            "logical_io_gbps": 222.6,
+            "logical_effective_gbps": 1898.5,
+            "speedup_vs_bf16": 0.51,
+            "speedup_vs_cached_dequant_bf16": 0.5,
+            "speedup_vs_dequant_matmul": 1.03,
+            "accuracy": {
+              "max_abs_err": 0.013205,
+              "rmse": 0.002202,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 32,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0209,
+            "cached_dequant_bf16_ms": 0.0209,
+            "dequant_matmul_ms": 0.0407,
+            "w4a16_auto_ms": 0.0411,
+            "logical_io_gbps": 223.2,
+            "logical_effective_gbps": 1855.5,
+            "speedup_vs_bf16": 0.51,
+            "speedup_vs_cached_dequant_bf16": 0.51,
+            "speedup_vs_dequant_matmul": 0.99,
+            "accuracy": {
+              "max_abs_err": 0.013456,
+              "rmse": 0.002202,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 64,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0401,
+            "cached_dequant_bf16_ms": 0.0401,
+            "dequant_matmul_ms": 0.0513,
+            "w4a16_auto_ms": 0.0513,
+            "logical_io_gbps": 189.0,
+            "logical_effective_gbps": 1496.5,
+            "speedup_vs_bf16": 0.78,
+            "speedup_vs_cached_dequant_bf16": 0.78,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.014773,
+              "rmse": 0.0022,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 128,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0493,
+            "cached_dequant_bf16_ms": 0.0487,
+            "dequant_matmul_ms": 0.0605,
+            "w4a16_auto_ms": 0.0598,
+            "logical_io_gbps": 179.7,
+            "logical_effective_gbps": 1301.6,
+            "speedup_vs_bf16": 0.82,
+            "speedup_vs_cached_dequant_bf16": 0.81,
+            "speedup_vs_dequant_matmul": 1.01,
+            "accuracy": {
+              "max_abs_err": 0.015763,
+              "rmse": 0.002196,
+              "cosine_sim": 0.999998
+            }
+          }
+        ]
+      },
+      {
+        "label": "Qwen3-8B_mlp",
+        "K": 4096,
+        "N": 12288,
+        "group_size": 128,
+        "dtype": "bfloat16",
+        "w4_weight_mib": 24.75,
+        "bf16_weight_mib": 96.0,
+        "measurements": [
+          {
+            "M": 1,
+            "selected_mode": "decode",
+            "bf16_ms": 0.0589,
+            "cached_dequant_bf16_ms": 0.0588,
+            "dequant_matmul_ms": 0.1476,
+            "w4a16_auto_ms": 0.0223,
+            "logical_io_gbps": 1165.2,
+            "logical_effective_gbps": 1165.2,
+            "speedup_vs_bf16": 2.64,
+            "speedup_vs_cached_dequant_bf16": 2.64,
+            "speedup_vs_dequant_matmul": 6.62,
+            "accuracy": {
+              "max_abs_err": 0.007802,
+              "rmse": 0.001678,
+              "cosine_sim": 0.999999
+            }
+          },
+          {
+            "M": 4,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0589,
+            "cached_dequant_bf16_ms": 0.059,
+            "dequant_matmul_ms": 0.147,
+            "w4a16_auto_ms": 0.051,
+            "logical_io_gbps": 511.8,
+            "logical_effective_gbps": 511.8,
+            "speedup_vs_bf16": 1.16,
+            "speedup_vs_cached_dequant_bf16": 1.16,
+            "speedup_vs_dequant_matmul": 2.88,
+            "accuracy": {
+              "max_abs_err": 0.011539,
+              "rmse": 0.002204,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 8,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0594,
+            "cached_dequant_bf16_ms": 0.0594,
+            "dequant_matmul_ms": 0.1471,
+            "w4a16_auto_ms": 0.0519,
+            "logical_io_gbps": 505.2,
+            "logical_effective_gbps": 505.2,
+            "speedup_vs_bf16": 1.14,
+            "speedup_vs_cached_dequant_bf16": 1.14,
+            "speedup_vs_dequant_matmul": 2.83,
+            "accuracy": {
+              "max_abs_err": 0.014795,
+              "rmse": 0.00221,
+              "cosine_sim": 0.999997
+            }
+          },
+          {
+            "M": 16,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0595,
+            "cached_dequant_bf16_ms": 0.0596,
+            "dequant_matmul_ms": 0.1472,
+            "w4a16_auto_ms": 0.0588,
+            "logical_io_gbps": 450.5,
+            "logical_effective_gbps": 450.5,
+            "speedup_vs_bf16": 1.01,
+            "speedup_vs_cached_dequant_bf16": 1.01,
+            "speedup_vs_dequant_matmul": 2.5,
+            "accuracy": {
+              "max_abs_err": 0.017417,
+              "rmse": 0.002192,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 32,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0802,
+            "cached_dequant_bf16_ms": 0.0761,
+            "dequant_matmul_ms": 0.1466,
+            "w4a16_auto_ms": 0.1468,
+            "logical_io_gbps": 184.0,
+            "logical_effective_gbps": 1555.8,
+            "speedup_vs_bf16": 0.55,
+            "speedup_vs_cached_dequant_bf16": 0.52,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.017247,
+              "rmse": 0.002209,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 64,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0846,
+            "cached_dequant_bf16_ms": 0.0851,
+            "dequant_matmul_ms": 0.1682,
+            "w4a16_auto_ms": 0.168,
+            "logical_io_gbps": 166.9,
+            "logical_effective_gbps": 1365.0,
+            "speedup_vs_bf16": 0.5,
+            "speedup_vs_cached_dequant_bf16": 0.51,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.016125,
+              "rmse": 0.002197,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 128,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.1429,
+            "cached_dequant_bf16_ms": 0.1423,
+            "dequant_matmul_ms": 0.2268,
+            "w4a16_auto_ms": 0.2253,
+            "logical_io_gbps": 133.8,
+            "logical_effective_gbps": 1027.4,
+            "speedup_vs_bf16": 0.63,
+            "speedup_vs_cached_dequant_bf16": 0.63,
+            "speedup_vs_dequant_matmul": 1.01,
+            "accuracy": {
+              "max_abs_err": 0.018286,
+              "rmse": 0.002201,
+              "cosine_sim": 0.999998
+            }
+          }
+        ]
+      },
+      {
+        "label": "Llama3-8B_mlp",
+        "K": 4096,
+        "N": 14336,
+        "group_size": 128,
+        "dtype": "bfloat16",
+        "w4_weight_mib": 28.88,
+        "bf16_weight_mib": 112.0,
+        "measurements": [
+          {
+            "M": 1,
+            "selected_mode": "decode",
+            "bf16_ms": 0.0629,
+            "cached_dequant_bf16_ms": 0.0627,
+            "dequant_matmul_ms": 0.1657,
+            "w4a16_auto_ms": 0.0266,
+            "logical_io_gbps": 1138.4,
+            "logical_effective_gbps": 1138.4,
+            "speedup_vs_bf16": 2.36,
+            "speedup_vs_cached_dequant_bf16": 2.35,
+            "speedup_vs_dequant_matmul": 6.22,
+            "accuracy": {
+              "max_abs_err": 0.010487,
+              "rmse": 0.001663,
+              "cosine_sim": 0.999999
+            }
+          },
+          {
+            "M": 4,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0629,
+            "cached_dequant_bf16_ms": 0.0628,
+            "dequant_matmul_ms": 0.1654,
+            "w4a16_auto_ms": 0.0562,
+            "logical_io_gbps": 541.5,
+            "logical_effective_gbps": 541.5,
+            "speedup_vs_bf16": 1.12,
+            "speedup_vs_cached_dequant_bf16": 1.12,
+            "speedup_vs_dequant_matmul": 2.94,
+            "accuracy": {
+              "max_abs_err": 0.015073,
+              "rmse": 0.002201,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 8,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0628,
+            "cached_dequant_bf16_ms": 0.0631,
+            "dequant_matmul_ms": 0.1653,
+            "w4a16_auto_ms": 0.0566,
+            "logical_io_gbps": 540.3,
+            "logical_effective_gbps": 540.3,
+            "speedup_vs_bf16": 1.11,
+            "speedup_vs_cached_dequant_bf16": 1.11,
+            "speedup_vs_dequant_matmul": 2.92,
+            "accuracy": {
+              "max_abs_err": 0.013018,
+              "rmse": 0.0022,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 16,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.064,
+            "cached_dequant_bf16_ms": 0.0632,
+            "dequant_matmul_ms": 0.166,
+            "w4a16_auto_ms": 0.0627,
+            "logical_io_gbps": 492.3,
+            "logical_effective_gbps": 492.3,
+            "speedup_vs_bf16": 1.02,
+            "speedup_vs_cached_dequant_bf16": 1.01,
+            "speedup_vs_dequant_matmul": 2.65,
+            "accuracy": {
+              "max_abs_err": 0.015304,
+              "rmse": 0.002207,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 32,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0677,
+            "cached_dequant_bf16_ms": 0.068,
+            "dequant_matmul_ms": 0.172,
+            "w4a16_auto_ms": 0.1718,
+            "logical_io_gbps": 183.1,
+            "logical_effective_gbps": 1550.6,
+            "speedup_vs_bf16": 0.39,
+            "speedup_vs_cached_dequant_bf16": 0.4,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.015417,
+              "rmse": 0.002199,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 64,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.0905,
+            "cached_dequant_bf16_ms": 0.0895,
+            "dequant_matmul_ms": 0.1927,
+            "w4a16_auto_ms": 0.1928,
+            "logical_io_gbps": 169.3,
+            "logical_effective_gbps": 1387.6,
+            "speedup_vs_bf16": 0.47,
+            "speedup_vs_cached_dequant_bf16": 0.46,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.016422,
+              "rmse": 0.002204,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 128,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.1633,
+            "cached_dequant_bf16_ms": 0.1644,
+            "dequant_matmul_ms": 0.2511,
+            "w4a16_auto_ms": 0.2517,
+            "logical_io_gbps": 139.1,
+            "logical_effective_gbps": 1072.4,
+            "speedup_vs_bf16": 0.65,
+            "speedup_vs_cached_dequant_bf16": 0.65,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.0185,
+              "rmse": 0.002201,
+              "cosine_sim": 0.999998
+            }
+          }
+        ]
+      },
+      {
+        "label": "Qwen2.5-72B_proj",
+        "K": 8192,
+        "N": 8192,
+        "group_size": 128,
+        "dtype": "bfloat16",
+        "w4_weight_mib": 33.0,
+        "bf16_weight_mib": 128.0,
+        "measurements": [
+          {
+            "M": 1,
+            "selected_mode": "decode",
+            "bf16_ms": 0.0638,
+            "cached_dequant_bf16_ms": 0.0635,
+            "dequant_matmul_ms": 0.179,
+            "w4a16_auto_ms": 0.0357,
+            "logical_io_gbps": 969.2,
+            "logical_effective_gbps": 969.2,
+            "speedup_vs_bf16": 1.79,
+            "speedup_vs_cached_dequant_bf16": 1.78,
+            "speedup_vs_dequant_matmul": 5.01,
+            "accuracy": {
+              "max_abs_err": 0.007802,
+              "rmse": 0.001685,
+              "cosine_sim": 0.999999
+            }
+          },
+          {
+            "M": 4,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.079,
+            "cached_dequant_bf16_ms": 0.0794,
+            "dequant_matmul_ms": 0.1965,
+            "w4a16_auto_ms": 0.0938,
+            "logical_io_gbps": 370.3,
+            "logical_effective_gbps": 370.3,
+            "speedup_vs_bf16": 0.84,
+            "speedup_vs_cached_dequant_bf16": 0.85,
+            "speedup_vs_dequant_matmul": 2.09,
+            "accuracy": {
+              "max_abs_err": 0.011587,
+              "rmse": 0.002185,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 8,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0789,
+            "cached_dequant_bf16_ms": 0.0793,
+            "dequant_matmul_ms": 0.197,
+            "w4a16_auto_ms": 0.0946,
+            "logical_io_gbps": 368.5,
+            "logical_effective_gbps": 368.5,
+            "speedup_vs_bf16": 0.83,
+            "speedup_vs_cached_dequant_bf16": 0.84,
+            "speedup_vs_dequant_matmul": 2.08,
+            "accuracy": {
+              "max_abs_err": 0.01792,
+              "rmse": 0.002189,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 16,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.0794,
+            "cached_dequant_bf16_ms": 0.0797,
+            "dequant_matmul_ms": 0.1978,
+            "w4a16_auto_ms": 0.1069,
+            "logical_io_gbps": 328.5,
+            "logical_effective_gbps": 328.5,
+            "speedup_vs_bf16": 0.74,
+            "speedup_vs_cached_dequant_bf16": 0.74,
+            "speedup_vs_dequant_matmul": 1.85,
+            "accuracy": {
+              "max_abs_err": 0.015315,
+              "rmse": 0.002183,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 32,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.083,
+            "cached_dequant_bf16_ms": 0.0824,
+            "dequant_matmul_ms": 0.2016,
+            "w4a16_auto_ms": 0.2019,
+            "logical_io_gbps": 176.6,
+            "logical_effective_gbps": 1506.5,
+            "speedup_vs_bf16": 0.41,
+            "speedup_vs_cached_dequant_bf16": 0.41,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.012587,
+              "rmse": 0.002179,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 64,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.1019,
+            "cached_dequant_bf16_ms": 0.1012,
+            "dequant_matmul_ms": 0.2089,
+            "w4a16_auto_ms": 0.2085,
+            "logical_io_gbps": 176.1,
+            "logical_effective_gbps": 1463.8,
+            "speedup_vs_bf16": 0.49,
+            "speedup_vs_cached_dequant_bf16": 0.49,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.016016,
+              "rmse": 0.00218,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 128,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.1729,
+            "cached_dequant_bf16_ms": 0.1738,
+            "dequant_matmul_ms": 0.285,
+            "w4a16_auto_ms": 0.2851,
+            "logical_io_gbps": 136.1,
+            "logical_effective_gbps": 1077.7,
+            "speedup_vs_bf16": 0.61,
+            "speedup_vs_cached_dequant_bf16": 0.61,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.016754,
+              "rmse": 0.002179,
+              "cosine_sim": 0.999998
+            }
+          }
+        ]
+      },
+      {
+        "label": "Llama3-70B_mlp",
+        "K": 8192,
+        "N": 28672,
+        "group_size": 128,
+        "dtype": "bfloat16",
+        "w4_weight_mib": 115.5,
+        "bf16_weight_mib": 448.0,
+        "measurements": [
+          {
+            "M": 1,
+            "selected_mode": "decode",
+            "bf16_ms": 0.2085,
+            "cached_dequant_bf16_ms": 0.2085,
+            "dequant_matmul_ms": 0.6012,
+            "w4a16_auto_ms": 0.1138,
+            "logical_io_gbps": 1064.7,
+            "logical_effective_gbps": 1064.7,
+            "speedup_vs_bf16": 1.83,
+            "speedup_vs_cached_dequant_bf16": 1.83,
+            "speedup_vs_dequant_matmul": 5.28,
+            "accuracy": {
+              "max_abs_err": 0.007799,
+              "rmse": 0.001676,
+              "cosine_sim": 0.999999
+            }
+          },
+          {
+            "M": 4,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.2311,
+            "cached_dequant_bf16_ms": 0.2309,
+            "dequant_matmul_ms": 0.6268,
+            "w4a16_auto_ms": 0.273,
+            "logical_io_gbps": 444.8,
+            "logical_effective_gbps": 444.8,
+            "speedup_vs_bf16": 0.85,
+            "speedup_vs_cached_dequant_bf16": 0.85,
+            "speedup_vs_dequant_matmul": 2.3,
+            "accuracy": {
+              "max_abs_err": 0.014535,
+              "rmse": 0.002179,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 8,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.2321,
+            "cached_dequant_bf16_ms": 0.2314,
+            "dequant_matmul_ms": 0.6278,
+            "w4a16_auto_ms": 0.2767,
+            "logical_io_gbps": 439.8,
+            "logical_effective_gbps": 439.8,
+            "speedup_vs_bf16": 0.84,
+            "speedup_vs_cached_dequant_bf16": 0.84,
+            "speedup_vs_dequant_matmul": 2.27,
+            "accuracy": {
+              "max_abs_err": 0.017803,
+              "rmse": 0.002177,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 16,
+            "selected_mode": "marlin",
+            "bf16_ms": 0.2335,
+            "cached_dequant_bf16_ms": 0.2332,
+            "dequant_matmul_ms": 0.6287,
+            "w4a16_auto_ms": 0.2971,
+            "logical_io_gbps": 411.6,
+            "logical_effective_gbps": 411.6,
+            "speedup_vs_bf16": 0.79,
+            "speedup_vs_cached_dequant_bf16": 0.78,
+            "speedup_vs_dequant_matmul": 2.12,
+            "accuracy": {
+              "max_abs_err": 0.015167,
+              "rmse": 0.002174,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 32,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.2436,
+            "cached_dequant_bf16_ms": 0.2442,
+            "dequant_matmul_ms": 0.6413,
+            "w4a16_auto_ms": 0.6401,
+            "logical_io_gbps": 192.9,
+            "logical_effective_gbps": 1660.8,
+            "speedup_vs_bf16": 0.38,
+            "speedup_vs_cached_dequant_bf16": 0.38,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.016584,
+              "rmse": 0.002178,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 64,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.3369,
+            "cached_dequant_bf16_ms": 0.3369,
+            "dequant_matmul_ms": 0.7354,
+            "w4a16_auto_ms": 0.7353,
+            "logical_io_gbps": 171.1,
+            "logical_effective_gbps": 1448.9,
+            "speedup_vs_bf16": 0.46,
+            "speedup_vs_cached_dequant_bf16": 0.46,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.017997,
+              "rmse": 0.002176,
+              "cosine_sim": 0.999998
+            }
+          },
+          {
+            "M": 128,
+            "selected_mode": "dequant_matmul",
+            "bf16_ms": 0.5071,
+            "cached_dequant_bf16_ms": 0.5088,
+            "dequant_matmul_ms": 0.8876,
+            "w4a16_auto_ms": 0.8839,
+            "logical_io_gbps": 147.7,
+            "logical_effective_gbps": 1210.6,
+            "speedup_vs_bf16": 0.57,
+            "speedup_vs_cached_dequant_bf16": 0.58,
+            "speedup_vs_dequant_matmul": 1.0,
+            "accuracy": {
+              "max_abs_err": 0.017899,
+              "rmse": 0.002179,
+              "cosine_sim": 0.999998
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "determinism_benchmark": {
+    "linear": [
+      {
+        "shape": "4096x4096",
+        "dtype": "bfloat16",
+        "baseline_bs1_vs_bs64_max_diff": 0.0078125,
+        "guarded_bs1_8_32_vs_bs64_max_diff": 0.0,
+        "bs1_baseline_ms": 0.0117,
+        "bs1_guarded_ms": 0.044,
+        "bs1_overhead_ratio": 3.75,
+        "bs32_baseline_ms": 0.021,
+        "bs32_guarded_ms": 0.039,
+        "bs32_overhead_ratio": 1.85
+      },
+      {
+        "shape": "8192x8192",
+        "dtype": "bfloat16",
+        "baseline_bs1_vs_bs64_max_diff": 0.015625,
+        "guarded_bs1_8_32_vs_bs64_max_diff": 0.0,
+        "bs1_baseline_ms": 0.064,
+        "bs1_guarded_ms": 0.1278,
+        "bs1_overhead_ratio": 2.0,
+        "bs32_baseline_ms": 0.0825,
+        "bs32_guarded_ms": 0.132,
+        "bs32_overhead_ratio": 1.6
+      }
+    ],
+    "attention": [
+      {
+        "case": "decode_q1_kv2048",
+        "q_len": 1,
+        "kv_len": 2048,
+        "causal": false,
+        "baseline_bs1_vs_bs16_max_diff": 0.00048828125,
+        "guarded_bs1_4_vs_bs16_max_diff": 0.0,
+        "bs16_baseline_ms": 0.4503,
+        "bs16_guarded_ms": 0.2452,
+        "bs16_overhead_ratio": 0.54
+      },
+      {
+        "case": "chunked_q16_kv2048",
+        "q_len": 16,
+        "kv_len": 2048,
+        "causal": false,
+        "baseline_bs1_vs_bs16_max_diff": 0.00048828125,
+        "guarded_bs1_4_vs_bs16_max_diff": 0.0,
+        "bs16_baseline_ms": 0.4521,
+        "bs16_guarded_ms": 0.2477,
+        "bs16_overhead_ratio": 0.55
+      },
+      {
+        "case": "prefill_causal_512",
+        "q_len": 512,
+        "kv_len": 512,
+        "causal": true,
+        "baseline_bs1_vs_bs16_max_diff": 0.0,
+        "guarded_bs1_4_vs_bs16_max_diff": 0.0,
+        "bs16_baseline_ms": 0.3733,
+        "bs16_guarded_ms": 0.5271,
+        "bs16_overhead_ratio": 1.41
+      }
+    ]
+  },
+  "doctor_snapshot": {
+    "schema_version": "1.0",
+    "target_hardware": "PPU-ZW810E",
+    "overall_status": "warn",
+    "summary_counts": {
+      "ok": 6,
+      "warn": 2,
+      "fail": 0,
+      "info": 1
+    },
+    "checks": [
+      {
+        "name": "ppu_sdk",
+        "status": "ok",
+        "summary": "PPU_SDK 2.0.0-715aa1 at /usr/local/PPU_SDK",
+        "details": {
+          "sdk_root": "/usr/local/PPU_SDK",
+          "version": "2.0.0-715aa1",
+          "release_yaml": "/usr/local/PPU_SDK/release.yaml"
+        },
+        "remediation": null
+      },
+      {
+        "name": "envsetup",
+        "status": "ok",
+        "summary": "envsetup.sh active (PPU_SDK=/usr/local/PPU_SDK, libhggcrt1_loadable=True)",
+        "details": {
+          "PPU_SDK": "/usr/local/PPU_SDK",
+          "CUDA_HOME": "/usr/local/PPU_SDK/CUDA_SDK",
+          "ld_path_configured": true,
+          "libhggcrt1_present": true,
+          "libhggcrt1_loadable": true
+        },
+        "remediation": null
+      },
+      {
+        "name": "compiler_arch",
+        "status": "warn",
+        "summary": "nvcc 12.8, hgcc defaults to 'ppu0015' (NOT ppu001 for ZW810E!)",
+        "details": {
+          "nvcc": "/usr/local/PPU_SDK/CUDA_SDK/bin/nvcc",
+          "nvcc_release": "12.8",
+          "hgcc": "/usr/local/PPU_SDK/bin/hgcc",
+          "hgcc_default_arch": "ppu0015",
+          "recommended_nvcc_flag": "-arch=sm_80",
+          "recommended_hgcc_flag": "--gpu-architecture=ppu001"
+        },
+        "remediation": "Always pass `--gpu-architecture=ppu001` to hgcc or `-arch=sm_80` to nvcc when compiling for Zhenwu 810E (ppu_10)."
+      },
+      {
+        "name": "ppu_smi_hardware",
+        "status": "ok",
+        "summary": "PPU-ZW810E (Beethoven), Driver 2.1.0-ra1f23041713, PCIe Gen5/5 8x/8x",
+        "details": {
+          "product_name": "PPU-ZW810E",
+          "architecture": "Beethoven",
+          "driver_version": "2.1.0-ra1f23041713",
+          "hggc_version": "13.0",
+          "pcie_gen_current": "5",
+          "pcie_gen_max": "5",
+          "pcie_width_current": "8x",
+          "pcie_width_max": "8x",
+          "ppu_temp": "32 C",
+          "max_power_limit": "400.00 W"
+        },
+        "remediation": null
+      },
+      {
+        "name": "rdma_vsolar_peermem",
+        "status": "info",
+        "summary": "HCA(s)=['vsolar_0'], alixpu_peermem=loaded; vsolar_0 single-MR cap is 64 MiB (chunk RDMA registrations <= 64 MiB)",
+        "details": {
+          "infiniband_hcas": [
+            "vsolar_0"
+          ],
+          "has_vsolar": true,
+          "alixpu_module_loaded": true,
+          "alixpu_peermem_loaded": true,
+          "accl_p_present": true,
+          "accl_barex_present": false,
+          "vsolar_mr_cap_mib": 64,
+          "ibv_devinfo": {
+            "state": "PORT_ACTIVE (4)",
+            "active_speed": "50.0 Gbps (64)",
+            "active_width": "12X (8)"
+          }
+        },
+        "remediation": "Chunk GPUDirect RDMA / Mooncake / LMCache memory registrations to <= 64 MiB on vsolar_0 and avoid expandable_segments:True."
+      },
+      {
+        "name": "alloc_conf_rdma",
+        "status": "ok",
+        "summary": "PYTORCH_CUDA_ALLOC_CONF does not enable expandable_segments:True (RDMA/IPC safe)",
+        "details": {
+          "PYTORCH_CUDA_ALLOC_CONF": null,
+          "PYTORCH_ALLOC_CONF": null,
+          "expandable_segments_enabled": false
+        },
+        "remediation": null
+      },
+      {
+        "name": "cpfs_cache_safety",
+        "status": "ok",
+        "summary": "TMPDIR / TRITON_CACHE_DIR / TORCH_EXTENSIONS_DIR reside on local filesystem (CPFS Errno 116 safe)",
+        "details": {
+          "paths": {
+            "TMPDIR": {
+              "path": "/tmp",
+              "fstype": "overlay"
+            },
+            "TRITON_CACHE_DIR": {
+              "path": "/tmp/zw810e_triton_cache",
+              "fstype": "overlay"
+            },
+            "TORCH_EXTENSIONS_DIR": {
+              "path": "/root/.cache/torch_extensions",
+              "fstype": "overlay"
+            },
+            "CWD": {
+              "path": "/tmp/zw810e-infra-final",
+              "fstype": "overlay"
+            }
+          },
+          "cpfs_cache_hits": []
+        },
+        "remediation": null
+      },
+      {
+        "name": "sail_ecosystem",
+        "status": "ok",
+        "summary": "9/9 tracked SAIL/CUDA packages detected (torch=2.6.0, vllm=0.7.2+cu128, sglang=0.4.6.post1)",
+        "details": {
+          "versions": {
+            "torch": "2.6.0",
+            "vllm": "0.7.2+cu128",
+            "sglang": "0.4.6.post1",
+            "flash_attn": "2.5.6",
+            "flash_mla": "1.0.0",
+            "deep_ep": "2.0.0+beb1946",
+            "acclep_p": "2.0.0.1+946e9a8",
+            "triton": "3.1.0",
+            "flashinfer": "0.2.3"
+          }
+        },
+        "remediation": null
+      },
+      {
+        "name": "vmm_and_meminfo",
+        "status": "warn",
+        "summary": "cudaMemGetInfo reports free > total (+19.29 MiB) \u2014 clamp `min(free, total)` in memory planners; VMM granularity is 8.0 MiB (4x NVIDIA 2 MiB) \u2014 align VMM slabs / KV cache pools to 8 MiB",
+        "details": {
+          "vmm_granularity_bytes": 8388608,
+          "vmm_granularity_mib": 8.0,
+          "mem_free_bytes": 103099445232,
+          "mem_total_bytes": 103079215104,
+          "free_gt_total_quirk": true,
+          "free_minus_total_mib": 19.29,
+          "vmm_query_status": "ok"
+        },
+        "remediation": "Clamp free memory with min(free, total) and align custom VMM allocations to 8 MiB on PPU-ZW810E."
+      }
+    ]
+  }
+}

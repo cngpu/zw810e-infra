@@ -1,0 +1,79 @@
+schema_version: cngpu-manifest/v1
+name: zw810e-infra
+repo: https://github.com/cngpu/zw810e-infra
+hardware: thead-zhenwu-810e
+status: verified
+summary: 7-track silicon-verified Alibaba T-Head Zhenwu 810E (PPU-ZW810E / ppu_10) infra toolkit: LMCache & ppu_kvcacheio PCIe DMA, VeOmni/Wan2.2 multimodal training kernels, W4A16 AWQ/GPTQ + Batch-Invariant Determinism, Mooncake TENT BarexTransport, Multi-LoRA ppu-punica, ppu-opt doctor/profile/train-audit, and 260.7 TOPs W8A8 INT8 DiT engine.
+scope:
+  - kv-cache
+  - multimodal-training
+  - w4a16
+  - determinism
+  - rdma
+  - multi-lora
+  - int8-dit
+  - diagnostics
+frameworks:
+  - vLLM
+  - LMCache
+  - Mooncake
+  - VeOmni
+  - Diffusers
+  - PyTorch
+capabilities:
+  python_package: ppu_opt
+  env_enable: PPU_SDK=/usr/local/PPU_SDK
+  unlocks_commands:
+    - cngpu --card ppu doctor (delegates to ppu_opt.doctor)
+    - cngpu --card ppu selftest (6 PPU static/micro probes)
+    - cngpu --card ppu fix (Mooncake Barex patches & PPU env guards)
+    - cngpu --card ppu cap (all 7 tracks + ppu_opt)
+provides:
+  - id: ppu-kvcacheio
+    name: PPU KV Cache PCIe DMA & LMCache Connector (ppu_kvcacheio)
+    tasks: [kv-cache, kv-offload, lmcache, dma, prefetch, pcie, vllm, long-context]
+    repo_path: kernels/ppu_kvcacheio
+    python_module: kernels.ppu_kvcacheio
+    verify_cmd: pytest tests/test_track1_kvcacheio.py
+  - id: ppu-train-ops
+    name: Multimodal & DiT Training Autograd Kernels (train_ops / veomni_ppu)
+    tasks: [training, multimodal, dit, wan22, vla, veomni, rope, swiglu, rmsnorm, adaln]
+    repo_path: kernels/train_ops
+    python_module: kernels.train_ops
+    verify_cmd: pytest tests/test_track2_train_ops.py
+  - id: ppu-w4a16-marlin
+    name: 512B-Coalesced W4A16 AWQ/GPTQ Fused Kernel (w4a16_marlin)
+    tasks: [w4a16, awq, gptq, quantization, gemm, decode, vllm, inference, kernel]
+    repo_path: kernels/w4a16_marlin
+    python_module: kernels.w4a16_marlin
+    verify_cmd: pytest tests/test_track3_w4a16_and_determinism.py
+  - id: ppu-determinism
+    name: Batch-Invariant Determinism Guard (ppu_opt.determinism)
+    tasks: [determinism, rl, inference, linear, attention, batch-invariant]
+    repo_path: ppu_opt/determinism.py
+    python_module: ppu_opt.determinism
+    verify_cmd: pytest tests/test_track3_w4a16_and_determinism.py -k determin
+  - id: ppu-mooncake-tent-barex
+    name: Mooncake Next-Gen TENT BarexTransport & 64 MiB MR Chunker (mooncake_tent_ppu)
+    tasks: [rdma, barex, solar-rdma, mooncake, pd-disaggregation, kv-cache, multi-node]
+    repo_path: integrations/mooncake_tent_ppu
+    python_module: integrations.mooncake_tent_ppu
+    verify_cmd: pytest tests/test_track4_mooncake_tent.py
+  - id: ppu-punica-lora
+    name: Dual HGCC/NVCC Multi-LoRA Punica Kernels (ppu_punica)
+    tasks: [lora, multi-lora, punica, bgmv, sgmv, vllm, inference, kernel]
+    repo_path: kernels/ppu_punica
+    python_module: kernels.ppu_punica
+    verify_cmd: pytest tests/test_track5_punica.py
+  - id: ppu-opt-diagnostics
+    name: PPU Doctor, Profiler (--asys), & Distributed Train-Audit (ppu_opt)
+    tasks: [doctor, profile, diagnostics, asight, train-audit, cpfs, vmm]
+    repo_path: ppu_opt
+    python_module: ppu_opt
+    verify_cmd: ppu-opt doctor --json
+  - id: ppu-int8-dit
+    name: 260.7 TOPs Dynamic W8A8 INT8 DiT / Wan2.2 Engine (ppu_int8_dit)
+    tasks: [int8, w8a8, dit, wan22, video, diffusion, quantization, inference, kernel]
+    repo_path: kernels/ppu_int8_dit
+    python_module: kernels.ppu_int8_dit
+    verify_cmd: pytest tests/test_track7_int8_dit.py

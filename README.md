@@ -1,5 +1,7 @@
 # zw810e-infra: Production Infrastructure Toolkit for Alibaba T-Head Zhenwu 810E (PPU)
 
+> **CNGPU Ecosystem:** [cngpu.org](https://cngpu.org) · Canonical cards, errata & baselines in [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data) · Unified agent CLI in [`cngpu/cngpu-kit`](https://github.com/cngpu/cngpu-kit)
+
 An open-source, silicon-verified infrastructure toolkit for **Alibaba T-Head Zhenwu 810E (`PPU-ZW810E` / `Beethoven` / `ppu_10`, 64 MPs, 64 MiB L2, 96 GiB HBM2e, `vsolar_0` SolarRDMA)** filling seven genuine gaps left open by the official SAIL ecosystem:
 
 1. **Track 1 — `LMCache-for-PPU` & `ppu_kvcacheio`**: Native PPU (`sm_80`/`ppu001`) GPU-staged PCIe Gen5 x8 KV offload engine, LMCache v0.4.7 V2 drop-in `PPUGPUConnector` across all 6 paged KV layouts, Mode C double-buffered async layerwise prefetcher, and a `git apply --check`-verified upstream `LMCache` patch.

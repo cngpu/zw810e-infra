@@ -1,5 +1,7 @@
 # zw810e-infra: Production Infrastructure Toolkit for Alibaba T-Head Zhenwu 810E (PPU)
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 > **CNGPU Ecosystem:** [cngpu.org](https://cngpu.org) · Canonical cards, errata & baselines in [`cngpu/cngpu-data`](https://github.com/cngpu/cngpu-data) · Unified agent CLI in [`cngpu/cngpu-kit`](https://github.com/cngpu/cngpu-kit)
 
 An open-source, silicon-verified infrastructure toolkit for **Alibaba T-Head Zhenwu 810E (`PPU-ZW810E` / `Beethoven` / `ppu_10`, 64 MPs, 64 MiB L2, 96 GiB HBM2e, `vsolar_0` SolarRDMA)** filling seven genuine gaps left open by the official SAIL ecosystem:

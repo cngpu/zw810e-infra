@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Production open-source infrastructure for Alibaba T-Head Zhenwu 810E (PPU-ZW810E / ppu_10): LMCache PCIe Gen5 KV offload engine, VeOmni/WAM/VLA multimodal training kernels, 810E W4A16 (AWQ/GPTQ) fused kernels, Mooncake TENT BarexTransport, Multi-LoRA Punica kernels, ppu-opt CLI (doctor/profile/train-audit), and Wan2.2/DiT W8A8 INT8 inference engine."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 authors = [{ name = "zw810e-infra Contributors" }]
 dependencies = [
     "numpy",
